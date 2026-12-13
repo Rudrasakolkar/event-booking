@@ -5,41 +5,41 @@ const cl = console.log;
 const eventContainer = document.getElementById("eventContainer");
 
 
-let eventArr = [
+// let eventArr = [
 
-    {
-        eventId: "E101",
-        eventName: "Music Festival",
-        category: "Music",
-        eventDate: "2027-01-15",
-        eventTime: "18:00",
-        venue: "Pune",
-        organizer: "ABC Events",
-        ticketPrice: 500,
-        totalSeats: 100,
-        availableSeats: 80,
-        eventImage: "https://images.unsplash.com/photo-1459749411175-04bf5292ceea",
-        description: "Enjoy live music and entertainment."
-    },
+//     {
+//         eventId: "E101",
+//         eventName: "Music Festival",
+//         category: "Music",
+//         eventDate: "2027-01-15",
+//         eventTime: "18:00",
+//         venue: "Pune",
+//         organizer: "ABC Events",
+//         ticketPrice: 500,
+//         totalSeats: 100,
+//         availableSeats: 80,
+//         eventImage: "https://images.unsplash.com/photo-1459749411175-04bf5292ceea",
+//         description: "Enjoy live music and entertainment."
+//     },
 
-    {
-        eventId: "E102",
-        eventName: "Tech Conference",
-        category: "Technology",
-        eventDate: "2027-02-20",
-        eventTime: "10:00",
-        venue: "Mumbai",
-        organizer: "Tech Solutions",
-        ticketPrice: 1000,
-        totalSeats: 150,
-        availableSeats: 100,
-        eventImage: "https://images.unsplash.com/photo-1540575467063-178a50c2df87",
-        description: "Explore new technology and innovation."
-    },
+//     {
+//         eventId: "E102",
+//         eventName: "Tech Conference",
+//         category: "Technology",
+//         eventDate: "2027-02-20",
+//         eventTime: "10:00",
+//         venue: "Mumbai",
+//         organizer: "Tech Solutions",
+//         ticketPrice: 1000,
+//         totalSeats: 150,
+//         availableSeats: 100,
+//         eventImage: "https://images.unsplash.com/photo-1540575467063-178a50c2df87",
+//         description: "Explore new technology and innovation."
+//     },
 
-];
+// ];
 
-
+let eventArr = [];
 
 
 function templating(arr) {
