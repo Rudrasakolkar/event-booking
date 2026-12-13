@@ -53,7 +53,13 @@ const eventContainer = document.getElementById("eventContainer");
 
 let eventArr = [];
 
+if (localStorage.getItem("eventArr")) {
+    eventArr = JSON.parse(localStorage.getItem("eventArr"));
+}
 
+function saveToLocalStorage() {
+    localStorage.setItem("eventArr", JSON.stringify(eventArr));
+}
 
 function templating(arr) {
 
@@ -65,7 +71,7 @@ function templating(arr) {
         
         <div class="col-md-4 mb-4">
 
-            <div class="card event-card">
+            <div class="card event-card" id="${event.eventId}">
 
                 <img src="${event.eventImage}" 
                 class="card-img-top"
@@ -94,7 +100,9 @@ function templating(arr) {
                     <p><b>Available Seats:</b> ${event.availableSeats}</p>
 
 
-                    <p>${event.description}</p>
+                    <p><b>Description:</b> ${event.description}</p>
+
+                    <button class="btn btn-sm btn-outline-danger" onclick="onDelete(this)"> Delete </button>
 
                 </div>
 
@@ -144,6 +152,8 @@ function onEventAdd(eve) {
 
     eventArr.push(eventObj);
 
+    saveToLocalStorage();
+
     cl(eventArr);
 
     templating(eventArr);
@@ -156,3 +166,44 @@ function onEventAdd(eve) {
 }
 
 eventForm.addEventListener('submit', onEventAdd);
+
+
+
+function onDelete(ele) {
+
+    let removeId = ele.closest(".event-card").id;
+
+    Swal.fire({
+        title: "Are you sure?",
+        text: "You want to delete this event?",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonText: "Yes, delete it!"
+    }).then((result) => {
+
+        if (result.isConfirmed) {
+
+            let removeIndex = eventArr.findIndex(event => {
+                return event.eventId === removeId;
+            });
+
+            if (removeIndex !== -1) {
+                eventArr.splice(removeIndex, 1);
+            }
+
+            saveToLocalStorage();
+
+            templating(eventArr);
+
+            Swal.fire(
+                "Deleted!",
+                "Event has been deleted.",
+                "success"
+            );
+
+        }
+
+    });
+
+}
+
