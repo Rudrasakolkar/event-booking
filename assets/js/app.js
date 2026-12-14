@@ -1,7 +1,7 @@
 
 const cl = console.log;
 
-const eventContainer = document.getElementById("eventContainer");
+const eventForm = document.getElementById('eventForm');
 
 const eventForm = document.getElementById("eventForm");
 
@@ -20,62 +20,44 @@ const submitBtn = document.getElementById("submitBtn");
 const cancelEdit = document.getElementById("cancelEdit");
 const formHeading = document.getElementById("formHeading");
 
-let eventArr = [
-
-    {
-        eventId: "101",
-        eventName: "Music Festival",
-        category: "Music",
-        eventDate: "2027-01-15",
-        eventTime: "18:00",
-        venue: "Pune",
-        organizer: "ABC Events",
-        ticketPrice: 500,
-        totalSeats: 100,
-        availableSeats: 80,
-        eventImage: "https://images.unsplash.com/photo-1459749411175-04bf5292ceea",
-        description: "Enjoy live music and entertainment."
-    }
-];
 
 
-function templating(arr) {
 
-    let result = "";
+function onEventAdd(eve) {
 
-    arr.forEach(event => {
+    eve.preventDefault();
 
-        result += `
+    let eventObj = {
 
-        <div class="col-md-4 mb-4">
+        eventId: "E" + Date.now(),
 
-        <div class="card event-card">
+        eventName: eventNameControl.value,
 
-            <img src="${event.eventImage}"  class="card-img-top" alt="${event.eventName}">
+        category: categoryControl.value,
 
-            <div class="card-body">
+        eventDate: eventDateControl.value,
 
-            <h5>${event.eventName}</h5>
+        eventTime: eventTimeControl.value,
 
-            <p><b>Event ID:</b> ${event.eventId}</p>
+        venue: venueControl.value,
 
-            <p><b>Category:</b> ${event.category}</p>
+        organizer: organizerControl.value,
 
-            <p><b>Date:</b> ${event.eventDate}</p>
+        ticketPrice: Number(ticketPriceControl.value),
 
-            <p><b>Time:</b> ${event.eventTime}</p>
-        
-            <p><b>Venue:</b> ${event.venue}</p>
+        totalSeats: Number(totalSeatControl.value),
 
-            <p><b>Organizer:</b> ${event.organizer}</p>
+        availableSeats: Number(totalSeatControl.value),
 
-            <p><b>Ticket Price:</b> ₹${event.ticketPrice}</p>
+        eventImage: eventImageControl.value,
 
-            <p><b>Total Seats:</b> ${event.totalSeats}</p>
+        description: descriptionControl.value
 
-            <p><b>Available Seats:</b> ${event.availableSeats}</p>
+    };
 
-            <p>${event.description}</p>
+    eventArr.push(eventObj);
+
+    cl(eventArr);
 
              <button class="btn btn-warning btn-sm"
                     onclick="onEdit(this)"
@@ -85,13 +67,9 @@ function templating(arr) {
 
             </div>
 
-        </div>
+    eventForm.reset();
 
-    </div>`;
-
-    });
-
-    eventContainer.innerHTML = result;
+    Swal.fire("Success!", "Event Added Successfully!", "success");
 
 }
 
