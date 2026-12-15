@@ -167,5 +167,46 @@ const onEventAdd = (eve) => {
 };
 
 
+const onEdit = (ele) => {
+
+    
+    let getCard = ele.closest('.event-card');
+
+    
+    editId = getCard.getAttribute('id');
+
+    
+    let editObj = eventArr.find(
+        event => event.eventId === editId
+    );
+
+    if (!editObj) return;
+
+
+    eventNameControl.value = editObj.eventName;
+    categoryControl.value = editObj.category;
+    eventDateControl.value = editObj.eventDate;
+    eventTimeControl.value = editObj.eventTime;
+    venueControl.value = editObj.venue;
+    organizerControl.value = editObj.organizer;
+    ticketPriceControl.value = editObj.ticketPrice;
+    totalSeatInput.value = editObj.totalSeats;
+    eventImageControl.value = editObj.eventImage;
+    descriptionControl.value = editObj.description;
+
+    
+    submitBtn.innerHTML = "Update Event";
+
+    cancelEdit.classList.remove('d-none');
+
+    formHeading.innerHTML = "Update Event";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+};
+
 eventForm.addEventListener('submit', onEventAdd);
 
