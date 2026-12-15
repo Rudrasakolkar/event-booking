@@ -1,5 +1,9 @@
+const cl=console.log;
+
+//read selector
 const eventContainer = document.getElementById("eventContainer");
 
+// read functionality
 let eventArr = [
 
     {
@@ -85,7 +89,11 @@ function templating(arr) {
 
                     <p><b>Description:</b> ${event.description}</p>
 
+                    <div>
+                    <button class="btn btn-sm btn-outline-info" onclick="onEdit(this)"> Edit </button>
+
                     <button class="btn btn-sm btn-outline-danger" onclick="onDelete(this)"> Delete </button>
+                </div>
 
                 </div>
 
