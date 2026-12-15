@@ -16,6 +16,7 @@ const ticketPriceControl = document.getElementById('ticketPrice');
 const totalSeatInput = document.getElementById('totalSeatInput');
 const eventImageControl = document.getElementById('eventImage');
 const descriptionControl = document.getElementById('description');
+const cancelBookingEdit=document.getElementById('cancelBookingEdit');
 
 // read functionality
 let eventArr = [
@@ -208,5 +209,61 @@ const onEdit = (ele) => {
 
 };
 
+
+function onUpdate() {
+
+    let update_ID = eventForm.getAttribute("edit-id");
+
+    if (!update_ID) return;
+
+    let update_OBJ = eventArr.find(
+        event => event.eventId == update_ID
+    );
+
+    if (!update_OBJ) return;
+
+    // UPDATE DATA
+
+    update_OBJ.eventName = eventNameControl.value;
+    update_OBJ.category = categoryControl.value;
+    update_OBJ.eventDate = eventDateControl.value;
+    update_OBJ.eventTime = eventTimeControl.value;
+    update_OBJ.venue = venueControl.value;
+    update_OBJ.organizer = organizerControl.value;
+    update_OBJ.ticketPrice = Number(ticketPriceControl.value);
+    update_OBJ.totalSeats = Number(totalSeatInput.value);
+    update_OBJ.availableSeats = Number(totalSeatInput.value);
+    update_OBJ.eventImage = eventImageControl.value;
+    update_OBJ.description = descriptionControl.value;
+
+
+
+
+    saveToLocalStorage();
+
+    
+
+    eventForm.reset();
+
+    eventForm.removeAttribute("edit-id");
+
+    submitBtn.innerText = "Add Event";
+
+    cancelEdit.classList.add("d-none");
+
+    formHeading.innerText = "Add New Event";
+
+
+
+    templating(eventArr);
+
+    Swal.fire(
+        "Updated!",
+        "Event updated successfully.",
+        "success"
+    );
+
+}
 eventForm.addEventListener('submit', onEventAdd);
+cancelBookingEdit.addEventListener('click',onUpdate)
 
