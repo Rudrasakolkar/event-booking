@@ -1,25 +1,31 @@
 
-const cl=console.log;
+const cl = console.log;
 
-//read selector
+// READ SELECTORS
+
 const eventContainer = document.getElementById("eventContainer");
+const eventForm = document.getElementById("eventForm");
 
-const eventForm = document.getElementById('eventForm');
+const eventNameControl = document.getElementById("eventName");
+const categoryControl = document.getElementById("category");
+const eventDateControl = document.getElementById("eventDate");
+const eventTimeControl = document.getElementById("eventTime");
+const venueControl = document.getElementById("venue");
+const organizerControl = document.getElementById("organizer");
+const ticketPriceControl = document.getElementById("ticketPrice");
+const totalSeatInput = document.getElementById("totalSeatInput");
+const eventImageControl = document.getElementById("eventImage");
+const descriptionControl = document.getElementById("description");
 
-const eventNameControl = document.getElementById('eventName');
-const categoryControl = document.getElementById('category');
-const eventDateControl = document.getElementById('eventDate');
-const eventTimeControl = document.getElementById('eventTime');
-const venueControl = document.getElementById('venue');
-const organizerControl = document.getElementById('organizer');
-const ticketPriceControl = document.getElementById('ticketPrice');
-const totalSeatInput = document.getElementById('totalSeatInput');
-const eventImageControl = document.getElementById('eventImage');
-const descriptionControl = document.getElementById('description');
+const cancelBookingEdit = document.getElementById("cancelBookingEdit");
+const submitBtn = document.getElementById("submitBtn");
+const formHeading = document.getElementById("formHeading");
 
-// read functionality
+
+// READ FUNCTIONALITY
+
 let eventArr = [
-    
+
     {
         eventId: "E101",
         eventName: "Music Festival",
@@ -48,19 +54,23 @@ let eventArr = [
         availableSeats: 100,
         eventImage: "https://images.unsplash.com/photo-1540575467063-178a50c2df87",
         description: "Explore new technology and innovation."
-    },
+    }
 
 ];
-
-// let eventArr = [];
 
 if (localStorage.getItem("eventArr")) {
     eventArr = JSON.parse(localStorage.getItem("eventArr"));
 }
 
+
+// SAVE TO LOCAL STORAGE
+
 function saveToLocalStorage() {
     localStorage.setItem("eventArr", JSON.stringify(eventArr));
 }
+
+
+// DISPLAY FUNCTIONALITY
 
 function templating(arr) {
 
@@ -74,7 +84,7 @@ function templating(arr) {
 
             <div class="card event-card" id="${event.eventId}">
 
-                <img src="${event.eventImage}" 
+                <img src="${event.eventImage}"
                 class="card-img-top"
                 alt="${event.eventName}">
 
@@ -100,14 +110,13 @@ function templating(arr) {
 
                     <p><b>Available Seats:</b> ${event.availableSeats}</p>
 
-
                     <p><b>Description:</b> ${event.description}</p>
 
-                    <div>
-                    <button class="btn btn-sm btn-outline-info" onclick="onEdit(this)"> Edit </button>
+                    <button class="btn btn-sm btn-outline-info"
+                    onclick="onEdit(this)">Edit</button>
 
-                    <button class="btn btn-sm btn-outline-danger" onclick="onDelete(this)"> Delete </button>
-                </div>
+                    <button class="btn btn-sm btn-outline-danger"
+                    onclick="onDelete(this)">Delete</button>
 
                 </div>
 
@@ -118,45 +127,53 @@ function templating(arr) {
     });
 
     eventContainer.innerHTML = result;
-
 }
+
 templating(eventArr);
 
 
+// CREATE FUNCTIONALITY
 
 const onEventAdd = (eve) => {
 
     eve.preventDefault();
 
+    // Check edit ID
+
+    let editId = eventForm.getAttribute("edit-id");
+
+    if (editId) {
+        onUpdate();
+        return;
+    }
+
     let eventObj = {
 
         eventId: "E" + Date.now(),
 
-        eventName: eventNameControl.value,
+        eventName: eventNameControl.value.trim(),
         category: categoryControl.value,
         eventDate: eventDateControl.value,
         eventTime: eventTimeControl.value,
-        venue: venueControl.value,
-        organizer: organizerControl.value,
+        venue: venueControl.value.trim(),
+        organizer: organizerControl.value.trim(),
 
         ticketPrice: Number(ticketPriceControl.value),
-
         totalSeats: Number(totalSeatInput.value),
-
         availableSeats: Number(totalSeatInput.value),
 
-        eventImage: eventImageControl.value,
+        eventImage: eventImageControl.value.trim(),
+        description: descriptionControl.value.trim()
 
-        description: descriptionControl.value
+    };
 
-    }
     eventArr.push(eventObj);
 
     saveToLocalStorage();
 
     templating(eventArr);
-    eventForm.reset();
 
+    resetForm();
 
     Swal.fire(
         "Success!",
@@ -166,6 +183,133 @@ const onEventAdd = (eve) => {
 
 };
 
+eventForm.addEventListener("submit", onEventAdd);
 
-eventForm.addEventListener('submit', onEventAdd);
+
+
+
+const onEdit = (ele) => {
+
+    
+
+    let getCard = ele.closest(".event-card");
+
+    
+
+    let editId = getCard.getAttribute("id");
+
+    
+
+    let editObj = eventArr.find(
+        event => event.eventId === editId
+    );
+
+    if (!editObj) return;
+
+
+
+    eventNameControl.value = editObj.eventName;
+    categoryControl.value = editObj.category;
+    eventDateControl.value = editObj.eventDate;
+    eventTimeControl.value = editObj.eventTime;
+    venueControl.value = editObj.venue;
+    organizerControl.value = editObj.organizer;
+    ticketPriceControl.value = editObj.ticketPrice;
+    totalSeatInput.value = editObj.totalSeats;
+    eventImageControl.value = editObj.eventImage;
+    descriptionControl.value = editObj.description;
+
+
+
+    eventForm.setAttribute("edit-id", editId);
+
+    submitBtn.innerText = "Update Event";
+
+    cancelBookingEdit.classList.remove("d-none");
+
+    formHeading.innerText = "Update Event";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+};
+
+
+
+
+
+function onUpdate() {
+
+    let update_ID = eventForm.getAttribute("edit-id");
+
+    let update_OBJ = eventArr.find(
+        event => event.eventId === update_ID
+    );
+
+    if (!update_OBJ) return;
+
+    let bookedSeats =
+        update_OBJ.totalSeats - update_OBJ.availableSeats;
+
+    let newTotalSeats = Number(totalSeatInput.value);
+
+    update_OBJ.eventName = eventNameControl.value.trim();
+    update_OBJ.category = categoryControl.value;
+    update_OBJ.eventDate = eventDateControl.value;
+    update_OBJ.eventTime = eventTimeControl.value;
+    update_OBJ.venue = venueControl.value.trim();
+    update_OBJ.organizer = organizerControl.value.trim();
+
+    update_OBJ.ticketPrice = Number(ticketPriceControl.value);
+
+
+    
+    update_OBJ.totalSeats = newTotalSeats;
+
+    update_OBJ.availableSeats = newTotalSeats - bookedSeats;
+
+    update_OBJ.eventImage = eventImageControl.value.trim();
+    update_OBJ.description = descriptionControl.value.trim();
+
+    saveToLocalStorage();
+
+    templating(eventArr);
+
+    resetForm();
+
+    Swal.fire(
+        "Updated!",
+        "Event updated successfully.",
+        "success"
+    );
+
+}
+
+
+
+
+function resetForm() {
+
+    eventForm.reset();
+
+    eventForm.removeAttribute("edit-id");
+
+    submitBtn.innerText = "Add Event";
+
+    cancelBookingEdit.classList.add("d-none");
+
+    formHeading.innerText = "Add Event";
+
+}
+
+
+cancelBookingEdit.addEventListener("click", () => {
+
+    resetForm();
+
+});
+
+
 
