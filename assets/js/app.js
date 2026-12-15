@@ -18,6 +18,11 @@ const eventImageControl = document.getElementById('eventImage');
 const descriptionControl = document.getElementById('description');
 const cancelBookingEdit=document.getElementById('cancelBookingEdit');
 
+const submitBtn = document.getElementById("submitBtn");
+const cancelEdit = document.getElementById("cancelEdit");
+const formHeading = document.getElementById("formHeading");
+
+
 // read functionality
 let eventArr = [
     
@@ -264,6 +269,48 @@ function onUpdate() {
     );
 
 }
-eventForm.addEventListener('submit', onEventAdd);
-cancelBookingEdit.addEventListener('click',onUpdate)
 
+
+function onDelete(ele) {
+
+    let removeId = ele.closest(".event-card").id;
+
+    Swal.fire({
+        title: "Are you sure?",
+        text: "You want to delete this event?",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonText: "Yes, delete it!"
+    }).then((result) => {
+
+        if (result.isConfirmed) {
+
+            let removeIndex = eventArr.findIndex(event => {
+                return event.eventId === removeId;
+            });
+
+            if (removeIndex !== -1) {
+                eventArr.splice(removeIndex, 1);
+            }
+
+            saveToLocalStorage();
+
+            templating(eventArr);
+
+            Swal.fire(
+                "Deleted!",
+                "Event has been deleted.",
+                "success"
+            );
+
+        }
+
+    });
+
+}
+
+
+
+
+eventForm.addEventListener('submit', onEventAdd);
+cancelBookingEdit.addEventListener('click',onUpdate);
